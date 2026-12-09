@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../database/database_helper.dart';
+import '../services/api_service.dart';
 import '../models/product.dart';
 import '../theme/app_theme.dart';
 import 'product_form_screen.dart';
@@ -26,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadProducts() async {
     try {
-      final products = await DatabaseHelper.instance.getAllProducts();
+      final products = await ApiService.instance.getAllProducts();
       if (!mounted) return;
 
       setState(() {

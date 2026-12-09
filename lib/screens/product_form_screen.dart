@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../database/database_helper.dart';
+import '../services/api_service.dart';
 import '../models/product.dart';
 import '../theme/app_theme.dart';
 
@@ -79,9 +79,9 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
       );
 
       if (_isEditing) {
-        await DatabaseHelper.instance.updateProduct(product);
+        await ApiService.instance.updateProduct(product);
       } else {
-        await DatabaseHelper.instance.insertProduct(product);
+        await ApiService.instance.insertProduct(product);
       }
 
       if (!mounted) return;

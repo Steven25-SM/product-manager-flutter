@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../database/database_helper.dart';
+import '../services/api_service.dart';
 import '../models/product.dart';
 import '../theme/app_theme.dart';
 import 'product_form_screen.dart';
@@ -33,7 +33,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
   Future<void> _loadProducts() async {
     try {
-      final products = await DatabaseHelper.instance.getAllProducts();
+      final products = await ApiService.instance.getAllProducts();
       if (!mounted) return;
       setState(() {
         _products = products;
@@ -86,7 +86,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
     if (confirmed != true || product.id == null) return;
 
-    await DatabaseHelper.instance.deleteProduct(product.id!);
+    await ApiService.instance.deleteProduct(product.id!);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Producto eliminado correctamente')),
